@@ -989,6 +989,9 @@ $('replayDaily').onclick = () => { closeModals(); startDaily(true); show('daily'
 window.addEventListener('resize', () => { if (P && !$('daily').classList.contains('hidden')) renderDaily(); if (R) renderRush(); });
 
 /* ---------- analytics (anonymous counts only) ---------- */
+// Read the share tag once, then strip it from the address bar so a saved or reopened link isn't counted again.
+const SHARE_ARRIVAL = new URLSearchParams(location.search).has('s');
+if (SHARE_ARRIVAL) { try { const u = new URL(location.href); u.searchParams.delete('s'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {} }
 const NOTRACK = () => store.get('sw-notrack', false);
 const canTrack = () => GC_CODE && !NOTRACK() && location.protocol === 'https:' && /github\.io$|splitword/i.test(location.hostname);
 let gcQueue = [];
@@ -1016,8 +1019,8 @@ function initAnalytics() {
   }
   track('active');
   track(SHOWCLOCK() ? 'playing-with-clock' : 'playing-without-clock');
-  const q = new URLSearchParams(location.search);
-  if (q.get('s')) track('arrived-from-share');
+  // Count a share only when it brings in someone new; reopening an old shared link doesn't count.
+  if (SHARE_ARRIVAL && !first) track('new-player-from-share');
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) track('opened-as-app');
 }
 const timeBucket = sec => sec < 60 ? 'under-1m' : sec < 120 ? '1-2m' : sec < 180 ? '2-3m' : sec < 300 ? '3-5m' : '5m-plus';

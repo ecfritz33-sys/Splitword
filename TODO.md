@@ -16,7 +16,8 @@ Owner: **Evan** = you, **Claude** = me. Checked items are done.
 - [ ] Replace the ~500-word list with a full dictionary of real words (Claude)
 
 ## Next: test with real players (2–3 weeks)
-- [ ] Recruit 10–20 testers, including a couple of kids for the Kid level (Evan)
+- [ ] Recruit 10–20 testers, including a couple of kids for the Kid level (Evan) — 5 so far; need Android users and kids
+- [x] Fix share metric: count only new players who arrive from a shared link (`new-player-from-share`) (Claude)
 - [ ] Watch retention: day-1, day-7 return rates and daily active players (Evan + Claude)
 - [ ] Tune difficulty per level from solve rates and times (Evan + Claude)
 - [x] Easier cutting: press, slide to the gap, release (Claude)

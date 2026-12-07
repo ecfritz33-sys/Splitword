@@ -14,4 +14,4 @@ A daily word puzzle. The word is shown as a number made by joining each letter's
 
 ## Install and analytics
 - `manifest.webmanifest`, `sw.js` and `icons/` make the game installable from the browser and playable offline.
-- Analytics use GoatCounter (anonymous counts, no cookies). Set `GC_CODE` in `src/template.html` to your GoatCounter site code and rebuild. Events: `new-player`, `active`, `return-day-1/2/3/7/14/30`, `start-/solve-/reveal-/share-/peek-<level>`, `time-<bucket>-<level>`, `rush-*`, `arrived-from-share`, `installed`, `opened-as-app`.
+- Analytics use GoatCounter (anonymous counts, no cookies). Set `GC_CODE` in `src/template.html` to your GoatCounter site code and rebuild. Events: `new-player`, `active`, `return-day-1/2/3/7/14/30`, `start-/solve-/reveal-/share-/peek-<level>`, `time-<bucket>-<level>`, `rush-*`, `new-player-from-share`, `installed`, `opened-as-app`.
